@@ -197,14 +197,14 @@ export default function App() {
     window.history.replaceState(null, "", `${window.location.pathname}${hash}`);
 
     const titles: Record<AppView, string> = {
-      landing: "Trainingsprofil – dein Plan beginnt mit dir",
-      onboarding: "Trainings-Check · Trainingsprofil",
-      complete: "Profil bereit · Trainingsprofil",
-      auth: "Anmelden · Trainingsprofil",
-      dashboard: "Meine Trainingspläne · Trainingsprofil",
-      plan: selectedPlan ? `${selectedPlan.title} · Trainingsprofil` : "Trainingsplan · Trainingsprofil",
-      billing: "Abo · Trainingsprofil",
-      legal: "Datenschutz & Rechtliches · Trainingsprofil",
+      landing: "Trainingslogik – dein Plan beginnt mit dir",
+      onboarding: "Trainings-Check · Trainingslogik",
+      complete: "Profil bereit · Trainingslogik",
+      auth: "Anmelden · Trainingslogik",
+      dashboard: "Meine Trainingspläne · Trainingslogik",
+      plan: selectedPlan ? `${selectedPlan.title} · Trainingslogik` : "Trainingsplan · Trainingslogik",
+      billing: "Abo · Trainingslogik",
+      legal: "Datenschutz & Rechtliches · Trainingslogik",
     };
     document.title = titles[view];
   }, [view, selectedPlan]);

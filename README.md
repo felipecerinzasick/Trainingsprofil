@@ -1,4 +1,4 @@
-# Trainingsprofil – Full-Stack MVP
+# Trainingslogik – Full-Stack MVP
 
 Dieses Projekt verbindet den bestehenden **Trainings-Check** mit einer vollständigen lokalen Anwendung:
 

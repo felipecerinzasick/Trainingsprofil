@@ -27,7 +27,7 @@ interface LandingPageProps {
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="Trainingsprofil Startseite">
+    <a className="brand" href="#top" aria-label="Trainingslogik Startseite">
       <BrandLogo />
     </a>
   );
@@ -372,7 +372,7 @@ export function LandingPage({ user, knownAccount = false, onDashboard, onLogin, 
       <footer className="landing-footer">
         <div className="page-shell landing-footer__inner">
           <Brand />
-          <p>Trainingsprofil speichert Konto, Profil und Pläne zur Bereitstellung des Dienstes. Trainingshinweise sind allgemeine Empfehlungen und keine medizinische Beratung.</p>
+          <p>Trainingslogik speichert Konto, Profil und Pläne zur Bereitstellung des Dienstes. Trainingshinweise sind allgemeine Empfehlungen und keine medizinische Beratung.</p>
           <div>
             <a href="/blog/">Blog</a>
             <a href="#preise">Preise</a>
