@@ -1,4 +1,4 @@
-# Trainingsprofil – Full-Stack MVP
+# Trainingslogik – Full-Stack MVP
 
 Dieses Projekt verbindet den bestehenden **Trainings-Check** mit einer vollständigen lokalen Anwendung:
 
@@ -414,7 +414,9 @@ Render verwendet dabei:
 - automatisch generierten `TRAINING_JWT_SECRET_KEY`
 - `TRAINING_GOOGLE_CLIENT_ID` für die Anmeldung mit Google
 - `TRAINING_STRIPE_SECRET_KEY` und `TRAINING_STRIPE_WEBHOOK_SECRET` als im Render-Dashboard hinterlegte Secrets (`sync: false`)
-- automatisch verdrahtete öffentliche URLs für Frontend, API, CORS und Stripe-Redirects
+- die öffentliche Domain `https://trainingslogik.de` für CORS, Stripe-Redirects und kanonische URLs (`SITE_URL`); die Render-Adresse `trainingsprofil-web.onrender.com` bleibt erreichbar und leitet im Browser auf die Domain um
+
+Die Einrichtung der Domain (DNS bei Infomaniak, Custom Domain in Render, Google-Origins) ist in [`docs/custom-domain.md`](docs/custom-domain.md) beschrieben.
 
 ## Blog
 
@@ -428,7 +430,7 @@ Der Blog wird beim Build als statische, suchmaschinenlesbare HTML-Seiten erzeugt
 
 Konventionen im Markdown: Ein Absatz, der nur aus einem fett gesetzten Link besteht, wird zum Button. Zitatblöcke (`>`) werden zu Hinweisboxen. Überschriften der Form `### 1. Titel` erhalten eine Nummernplakette.
 
-Die öffentliche Adresse für kanonische URLs und Sitemap stammt aus `SITE_URL`, sonst aus `RENDER_EXTERNAL_URL`. Bei einer eigenen Domain `SITE_URL` im Web-Service setzen.
+Die öffentliche Adresse für kanonische URLs und Sitemap stammt aus `SITE_URL` (in `render.yaml` auf `https://trainingslogik.de` gesetzt), sonst aus `RENDER_EXTERNAL_URL`.
 
 ## Google-Anmeldung
 
@@ -436,10 +438,12 @@ Die Anmeldung nutzt Google Identity Services mit einem ID-Token. Dafür wird der
 
 In der Google Cloud Console müssen beim OAuth-Client unter **Authorized JavaScript origins** mindestens diese Ursprünge eingetragen sein:
 
+- `https://trainingslogik.de`
+- `https://www.trainingslogik.de`
 - `https://trainingsprofil-web.onrender.com`
 - `http://127.0.0.1:5173`
 
-Falls eine eigene Domain verwendet wird, diese zusätzlich als Origin eintragen. Redirect-URIs sind für diesen Button-Flow nicht erforderlich.
+Ohne den Eintrag der Domain schlägt die Google-Anmeldung dort mit einem Origin-Fehler fehl. Redirect-URIs sind für diesen Button-Flow nicht erforderlich.
 
 Deployment:
 
@@ -467,7 +471,6 @@ Noch nicht produktionsreif sind unter anderem:
 - keine administrative Oberfläche
 - keine Abrechnung
 - keine professionelle sportmedizinische Validierung aller Regeln
-- keine eigene Domain
 
 Vor einer öffentlichen Freischaltung unbedingt [`PRODUCTION_CHECKLIST.md`](PRODUCTION_CHECKLIST.md) abarbeiten.
 

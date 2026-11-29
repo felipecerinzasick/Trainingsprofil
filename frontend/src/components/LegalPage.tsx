@@ -35,7 +35,7 @@ export function LegalPage({ user, onHome, onDashboard, onBilling, onLogout }: Le
         <header className="legal-hero">
           <button type="button" className="text-button" onClick={onHome}><Icon name="arrow-left" size={17} /> Zur Startseite</button>
           <span className="eyebrow"><Icon name="lock" size={16} /> Datenschutz &amp; Rechtliches</span>
-          <h1>Was mit deinen Angaben passiert – und was Trainingsprofil ist und nicht ist.</h1>
+          <h1>Was mit deinen Angaben passiert – und was Trainingslogik ist und nicht ist.</h1>
           <p>Hier findest du gebündelt, wer den Dienst betreibt, welche Daten gespeichert werden, wie Preise und Zahlung funktionieren und welche Grenzen automatisch erstellte Trainingspläne haben.</p>
         </header>
 
@@ -50,7 +50,7 @@ export function LegalPage({ user, onHome, onDashboard, onBilling, onLogout }: Le
           <div className="legal-content">
             <section className="legal-section" id="anbieter">
               <h2>Anbieter &amp; Kontakt</h2>
-              <p>Trainingsprofil ist ein Web-Dienst, der aus einem persönlichen Trainingsprofil regelbasiert Trainingsblöcke erstellt. Die Anwendung befindet sich im Aufbau (MVP).</p>
+              <p>Trainingslogik ist ein Web-Dienst, der aus einem persönlichen Trainingsprofil regelbasiert Trainingsblöcke erstellt. Die Anwendung befindet sich im Aufbau (MVP).</p>
               <div className="legal-callout">
                 <Icon name="info" size={19} />
                 <p>Vollständige Anbieterangaben (Impressum), eine Support-Adresse und die verantwortliche Stelle im Sinne des Datenschutzrechts werden vor dem öffentlichen Start ergänzt. Bis dahin erreichst du uns über den Kontakt, den du zu diesem Dienst erhalten hast.</p>
@@ -92,7 +92,7 @@ export function LegalPage({ user, onHome, onDashboard, onBilling, onLogout }: Le
 
             <section className="legal-section" id="hinweis">
               <h2>Trainings- und Gesundheitshinweis</h2>
-              <p>Trainingspläne von Trainingsprofil sind allgemeine, regelbasiert erstellte Trainingsempfehlungen. Sie ersetzen keine medizinische Diagnose, Behandlung, Physiotherapie oder persönliche Betreuung durch eine Fachperson.</p>
+              <p>Trainingspläne von Trainingslogik sind allgemeine, regelbasiert erstellte Trainingsempfehlungen. Sie ersetzen keine medizinische Diagnose, Behandlung, Physiotherapie oder persönliche Betreuung durch eine Fachperson.</p>
               <ul>
                 <li>Bei Schmerzen, akuten Beschwerden, Schwangerschaft, Herz-Kreislauf-Erkrankungen, Vorerkrankungen oder Unsicherheit solltest du vor Trainingsbeginn ärztlichen oder fachlichen Rat einholen.</li>
                 <li>Bei bestimmten Angaben im Sicherheits-Check wird kein Plan automatisch erstellt. Das ist beabsichtigt und dient deiner Sicherheit.</li>

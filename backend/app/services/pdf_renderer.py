@@ -112,7 +112,7 @@ def _header_footer(canvas, doc) -> None:
     canvas.line(18 * mm, 15 * mm, width - 18 * mm, 15 * mm)
     canvas.setFillColor(INK_SOFT)
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(18 * mm, 10.5 * mm, "trainingsprofil - persönlicher Trainingsplan")
+    canvas.drawString(18 * mm, 10.5 * mm, "trainingslogik - persönlicher Trainingsplan")
     canvas.drawRightString(width - 18 * mm, 10.5 * mm, f"Seite {doc.page}")
     canvas.restoreState()
 
@@ -127,7 +127,7 @@ class TrainingPlanDocTemplate(BaseDocTemplate):
             topMargin=18 * mm,
             bottomMargin=21 * mm,
             title=title,
-            author="trainingsprofil",
+            author="trainingslogik",
             subject="Personalisierter Trainingsplan",
         )
         frame = Frame(

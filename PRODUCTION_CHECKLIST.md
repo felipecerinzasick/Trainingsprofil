@@ -50,10 +50,10 @@ Der aktuelle Code ist ein funktionsfähiger lokaler MVP. Diese Punkte müssen vo
 
 ## 5. Infrastruktur
 
-- [ ] Eigene Domain und TLS konfigurieren.
+- [x] Eigene Domain und TLS konfigurieren (`trainingslogik.de`, siehe `docs/custom-domain.md`).
 - [ ] Frontend und API hinter einem Reverse Proxy oder Managed Gateway betreiben.
 - [ ] Secrets nur über einen Secret Manager bereitstellen.
-- [ ] CORS auf die tatsächliche Produktionsdomain beschränken.
+- [x] CORS auf die tatsächliche Produktionsdomain beschränken (`TRAINING_CORS_ORIGINS` in `render.yaml`).
 - [ ] Entwicklungs- und Produktionsdaten strikt trennen.
 - [ ] Health Checks, Uptime-Monitoring und Alarmierung einrichten.
 - [ ] Strukturierte Logs mit PII-/Gesundheitsdaten-Filterung einführen.

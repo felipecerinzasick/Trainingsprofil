@@ -56,11 +56,11 @@ export interface BlogOutput {
   posts: PostSummary[];
 }
 
-export const SITE_NAME = "Trainingsprofil";
+export const SITE_NAME = "Trainingslogik";
 export const SITE_TAGLINE = "Dein Plan beginnt mit dir";
 export const SITE_DESCRIPTION =
-  "Trainingsprofil erstellt aus deinem Ziel, deinem Trainingsstand, deinem Alltag, deiner Ausstattung und deinen Einschränkungen einen persönlichen Trainingsplan.";
-const BLOG_TITLE = "Trainingsprofil Blog: Trainingsplanung verständlich erklärt";
+  "Trainingslogik erstellt aus deinem Ziel, deinem Trainingsstand, deinem Alltag, deiner Ausstattung und deinen Einschränkungen einen persönlichen Trainingsplan.";
+const BLOG_TITLE = "Trainingslogik Blog: Trainingsplanung verständlich erklärt";
 const BLOG_DESCRIPTION =
   "Verständliche Artikel zu Trainingsplanung, Kraft, Ausdauer und Erholung. Damit dein Trainingsplan zu deinem Ziel und deinem Alltag passt.";
 const CHECK_URL = "/#profil";
@@ -355,9 +355,21 @@ interface PageHead {
   structuredData: unknown;
 }
 
+/**
+ * Inline script that sends visitors of the Render default hostname
+ * (`*.onrender.com`) to the same path on the public domain. Render serves a
+ * static site on both hostnames and offers no host-based redirect, so the
+ * redirect happens in the browser; search engines follow the canonical tags.
+ */
+export function canonicalHostScript(siteUrl: string): string {
+  const host = new URL(siteUrl).host;
+  return `(function(){var h=location.hostname;if(h!==${JSON.stringify(host)}&&/\\.onrender\\.com$/.test(h)){location.replace(${JSON.stringify(siteUrl)}+location.pathname+location.search+location.hash)}})();`;
+}
+
 function head(page: PageHead): string {
   const image = page.ogImage ? `${page.siteUrl}${page.ogImage}` : null;
-  return `<meta charset="UTF-8">
+  return `<script>${canonicalHostScript(page.siteUrl)}</script>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escapeHtml(page.title)}</title>
 <meta name="description" content="${escapeHtml(page.description)}">
@@ -385,7 +397,7 @@ function siteNav(active: "blog" | "post"): string {
   return `<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-nav">
   <div class="shell site-nav__inner">
-    <a class="brand" href="/" aria-label="${SITE_NAME} Startseite"><span class="brand__strong">Trainings</span><span class="brand__light">profil</span></a>
+    <a class="brand" href="/" aria-label="${SITE_NAME} Startseite"><span class="brand__strong">Trainings</span><span class="brand__light">logik</span></a>
     <nav aria-label="Hauptnavigation">
       <a href="/">Startseite</a>
       <a href="/blog/"${active === "blog" ? ' aria-current="page"' : ""}>Blog</a>
@@ -398,7 +410,7 @@ function siteNav(active: "blog" | "post"): string {
 function siteFooter(): string {
   return `<footer class="site-footer">
   <div class="shell site-footer__inner">
-    <a class="brand" href="/" aria-label="${SITE_NAME} Startseite"><span class="brand__strong">Trainings</span><span class="brand__light">profil</span></a>
+    <a class="brand" href="/" aria-label="${SITE_NAME} Startseite"><span class="brand__strong">Trainings</span><span class="brand__light">logik</span></a>
     <p>Die Inhalte dieses Blogs sind allgemeine Trainingshinweise und ersetzen keine medizinische Diagnose, Behandlung oder persönliche Betreuung.</p>
     <nav aria-label="Fusszeile">
       <a href="/">Startseite</a>
@@ -497,7 +509,7 @@ ${head({
 ${siteNav("blog")}
 <main id="inhalt">
   <section class="blog-hero shell">
-    <span class="hero-pill"><span></span>${icon("spark", 16)} Trainingsprofil Blog</span>
+    <span class="hero-pill"><span></span>${icon("spark", 16)} Trainingslogik Blog</span>
     <h1>Wissen für Training, das zu dir passt.</h1>
     <p>Verständliche Artikel zu Trainingsplanung, Kraft, Ausdauer und Erholung. Ohne Fachjargon, mit klaren Antworten und Beispielen aus dem Alltag.</p>
   </section>

@@ -21,16 +21,12 @@ services:
           property: connectionString
       - key: TRAINING_JWT_SECRET_KEY
         generateValue: true
+      # The public domain plus the Render default hostname, which keeps working
+      # (and redirects to the domain) so nothing breaks during the DNS switch.
       - key: TRAINING_CORS_ORIGINS
-        fromService:
-          type: web
-          name: trainingsprofil-web
-          envVarKey: RENDER_EXTERNAL_URL
+        value: https://trainingslogik.de,https://www.trainingslogik.de,https://trainingsprofil-web.onrender.com
       - key: TRAINING_FRONTEND_URL
-        fromService:
-          type: web
-          name: trainingsprofil-web
-          envVarKey: RENDER_EXTERNAL_URL
+        value: https://trainingslogik.de
       - key: TRAINING_PAYWALL_ENABLED
         value: "true"
       - key: TRAINING_PREVIEW_WEEKS
@@ -61,6 +57,10 @@ services:
           type: web
           name: trainingsprofil-api
           envVarKey: RENDER_EXTERNAL_URL
+      # Public origin for canonical URLs, sitemap, Open Graph and the redirect
+      # away from the *.onrender.com hostname.
+      - key: SITE_URL
+        value: https://trainingslogik.de
 
 databases:
   - name: trainingsprofil-db

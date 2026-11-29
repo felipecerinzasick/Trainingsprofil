@@ -54,7 +54,7 @@ export function Onboarding({ profile, setProfile, onExit, onComplete }: Onboardi
 
   useEffect(() => {
     localStorage.setItem(STEP_STORAGE_KEY, String(currentStep));
-    document.title = `${STEPS[currentStep].label} · Trainingsprofil`;
+    document.title = `${STEPS[currentStep].label} · Trainingslogik`;
     window.scrollTo({ top: 0, behavior: "smooth" });
     setError("");
   }, [currentStep]);
