@@ -355,9 +355,21 @@ interface PageHead {
   structuredData: unknown;
 }
 
+/**
+ * Inline script that sends visitors of the Render default hostname
+ * (`*.onrender.com`) to the same path on the public domain. Render serves a
+ * static site on both hostnames and offers no host-based redirect, so the
+ * redirect happens in the browser; search engines follow the canonical tags.
+ */
+export function canonicalHostScript(siteUrl: string): string {
+  const host = new URL(siteUrl).host;
+  return `(function(){var h=location.hostname;if(h!==${JSON.stringify(host)}&&/\\.onrender\\.com$/.test(h)){location.replace(${JSON.stringify(siteUrl)}+location.pathname+location.search+location.hash)}})();`;
+}
+
 function head(page: PageHead): string {
   const image = page.ogImage ? `${page.siteUrl}${page.ogImage}` : null;
-  return `<meta charset="UTF-8">
+  return `<script>${canonicalHostScript(page.siteUrl)}</script>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escapeHtml(page.title)}</title>
 <meta name="description" content="${escapeHtml(page.description)}">

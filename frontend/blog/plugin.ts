@@ -1,8 +1,8 @@
 import path from "node:path";
 import type { HtmlTagDescriptor, Plugin } from "vite";
-import { buildBlog, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, type BlogConfig } from "./render.ts";
+import { buildBlog, canonicalHostScript, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, type BlogConfig } from "./render.ts";
 
-const DEFAULT_SITE_URL = "https://trainingsprofil-web.onrender.com";
+const DEFAULT_SITE_URL = "https://trainingslogik.de";
 const ROOT_FILES = new Set(["/sitemap.xml", "/robots.txt", "/llms.txt"]);
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -85,6 +85,7 @@ export function blogPlugin(): Plugin {
       const image = `${siteUrl}/blog/og/default.jpg`;
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "meta", attrs, injectTo: "head" });
       return [
+        { tag: "script", children: canonicalHostScript(siteUrl), injectTo: "head-prepend" },
         { tag: "link", attrs: { rel: "canonical", href: `${siteUrl}/` }, injectTo: "head" },
         { tag: "link", attrs: { rel: "alternate", type: "application/rss+xml", title: `${SITE_NAME} Blog`, href: `${siteUrl}/blog/feed.xml` }, injectTo: "head" },
         meta({ property: "og:site_name", content: SITE_NAME }),
