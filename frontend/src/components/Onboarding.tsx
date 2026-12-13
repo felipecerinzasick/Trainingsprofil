@@ -8,6 +8,7 @@ import { ExperienceStep } from "./steps/ExperienceStep";
 import { ScheduleStep } from "./steps/ScheduleStep";
 import { EquipmentStep } from "./steps/EquipmentStep";
 import { HealthStep } from "./steps/HealthStep";
+import { LegalLinks } from "./LegalLinks";
 import { PreferencesStep } from "./steps/PreferencesStep";
 import { ReviewStep } from "./steps/ReviewStep";
 import type { UpdateSection } from "./steps/types";
@@ -29,6 +30,8 @@ interface OnboardingProps {
   setProfile: Dispatch<SetStateAction<TrainingProfile>>;
   onExit: () => void;
   onComplete: () => void;
+  onImpressum: () => void;
+  onLegal: () => void;
 }
 
 function getInitialStep() {
@@ -36,7 +39,7 @@ function getInitialStep() {
   return Number.isInteger(stored) && stored >= 0 && stored < STEPS.length ? stored : 0;
 }
 
-export function Onboarding({ profile, setProfile, onExit, onComplete }: OnboardingProps) {
+export function Onboarding({ profile, setProfile, onExit, onComplete, onImpressum, onLegal }: OnboardingProps) {
   const initialStep = useMemo(getInitialStep, []);
   const [currentStep, setCurrentStep] = useState(initialStep);
   const [maxVisited, setMaxVisited] = useState(initialStep);
@@ -202,6 +205,7 @@ export function Onboarding({ profile, setProfile, onExit, onComplete }: Onboardi
           {error && <div className="form-error" role="alert"><Icon name="alert" size={19} /><span>{error}</span></div>}
         </div>
 
+        <LegalLinks variant="inline" onImpressum={onImpressum} onLegal={onLegal} />
         <div className="onboarding-actions-placeholder" />
       </main>
 

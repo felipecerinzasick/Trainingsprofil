@@ -1,4 +1,4 @@
-export type AppView = "landing" | "onboarding" | "complete" | "auth" | "dashboard" | "plan" | "billing" | "legal";
+export type AppView = "landing" | "onboarding" | "complete" | "auth" | "dashboard" | "plan" | "billing" | "legal" | "impressum";
 
 export type RestrictionStrategy = "avoid" | "adapt" | "monitor";
 

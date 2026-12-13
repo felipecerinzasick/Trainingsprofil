@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { api, ApiError, authStore } from "./api/client";
 import type { AuthResponse, AuthUser, BillingStatus, PlanRecord } from "./api/types";
 import { AuthPage } from "./components/AuthPage";
@@ -8,6 +9,8 @@ import { CompletePage } from "./components/CompletePage";
 import { DashboardPage } from "./components/DashboardPage";
 import { Icon } from "./components/Icon";
 import { LandingPage } from "./components/LandingPage";
+import { ImpressumPage } from "./components/ImpressumPage";
+import { LegalLinks } from "./components/LegalLinks";
 import { LegalPage } from "./components/LegalPage";
 import { Onboarding } from "./components/Onboarding";
 import { PlanPage } from "./components/PlanPage";
@@ -34,6 +37,7 @@ function routeFromHash(hash: string): InitialRoute {
   if (hash === "#konto") return { view: "dashboard" };
   if (hash === "#abo") return { view: "billing" };
   if (hash === "#rechtliches" || hash === "#datenschutz" || hash === "#hinweis") return { view: "legal" };
+  if (hash === "#impressum") return { view: "impressum" };
   if (hash.startsWith("#plan/")) return { view: "plan", planId: hash.slice("#plan/".length) };
   return { view: "landing" };
 }
@@ -190,7 +194,9 @@ export default function App() {
               ? "#abo"
               : view === "legal"
                 ? "#rechtliches"
-                : view === "plan" && selectedPlan
+                : view === "impressum"
+                  ? "#impressum"
+                  : view === "plan" && selectedPlan
                   ? `#plan/${selectedPlan.id}`
                   : "";
     // Always rewrite the full path so Stripe's return query parameters disappear.
@@ -205,9 +211,28 @@ export default function App() {
       plan: selectedPlan ? `${selectedPlan.title} · Trainingslogik` : "Trainingsplan · Trainingslogik",
       billing: "Abo · Trainingslogik",
       legal: "Datenschutz & Rechtliches · Trainingslogik",
+      impressum: "Impressum · Trainingslogik",
     };
     document.title = titles[view];
   }, [view, selectedPlan]);
+
+  const openLegal = () => {
+    setGenerationError("");
+    setView("legal");
+  };
+
+  const openImpressum = () => {
+    setGenerationError("");
+    setView("impressum");
+  };
+
+  /** Appends the "Impressum · Datenschutz" footer to a view. */
+  const withLegalLinks = (page: ReactNode) => (
+    <>
+      {page}
+      <LegalLinks onImpressum={openImpressum} onLegal={openLegal} />
+    </>
+  );
 
   const goHome = () => {
     setGenerationError("");
@@ -394,12 +419,14 @@ export default function App() {
         setProfile={setProfile}
         onExit={() => setView(user ? "dashboard" : "landing")}
         onComplete={() => void completeProfile()}
+        onImpressum={openImpressum}
+        onLegal={openLegal}
       />
     );
   }
 
   if (view === "complete") {
-    return (
+    return withLegalLinks(
       <CompletePage
         profile={profile}
         onEdit={start}
@@ -414,7 +441,7 @@ export default function App() {
   }
 
   if (view === "auth") {
-    return (
+    return withLegalLinks(
       <AuthPage
         defaultMode={pendingDuration !== null || registerFirst || afterAuth === "billing" ? "register" : "login"}
         firstName={profile.identity.firstName}
@@ -426,10 +453,24 @@ export default function App() {
   }
 
   if (view === "legal") {
-    return (
+    return withLegalLinks(
       <LegalPage
         user={user}
         onHome={goHome}
+        onImpressum={openImpressum}
+        onDashboard={() => setView("dashboard")}
+        onBilling={() => openBilling()}
+        onLogout={logout}
+      />
+    );
+  }
+
+  if (view === "impressum") {
+    return withLegalLinks(
+      <ImpressumPage
+        user={user}
+        onHome={goHome}
+        onLegal={openLegal}
         onDashboard={() => setView("dashboard")}
         onBilling={() => openBilling()}
         onLogout={logout}
@@ -438,7 +479,7 @@ export default function App() {
   }
 
   if (view === "billing" && !user) {
-    return (
+    return withLegalLinks(
       <AuthPage
         defaultMode={afterAuth === "billing" ? "register" : "login"}
         firstName={profile.identity.firstName}
@@ -450,7 +491,7 @@ export default function App() {
   }
 
   if (view === "billing" && user) {
-    return (
+    return withLegalLinks(
       <BillingPage
         user={user}
         status={billing}
@@ -466,7 +507,7 @@ export default function App() {
   }
 
   if (view === "dashboard" && user) {
-    return (
+    return withLegalLinks(
       <DashboardPage
         user={user}
         profile={profile}
@@ -485,7 +526,7 @@ export default function App() {
   }
 
   if (view === "plan" && user && selectedPlan) {
-    return (
+    return withLegalLinks(
       <PlanPage
         user={user}
         record={selectedPlan}
@@ -509,7 +550,8 @@ export default function App() {
       onStart={start}
       onResume={start}
       onChoosePlus={choosePlus}
-      onLegal={() => { setGenerationError(""); setView("legal"); }}
+      onLegal={openLegal}
+      onImpressum={openImpressum}
       hasDraft={hasStoredDraft && profileHasContent}
       onAccount={() => setView(user ? "dashboard" : "auth")}
       accountLabel={user ? user.firstName || "Mein Bereich" : "Anmelden"}

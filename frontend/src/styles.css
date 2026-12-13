@@ -4153,6 +4153,71 @@ select {
 
 .legal-fineprint { color: var(--muted-light) !important; font-size: .8rem !important; }
 
+.legal-content--single { max-width: 820px; }
+
+.legal-address {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: .95rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.legal-address strong { color: var(--ink); }
+
+.legal-section a,
+.legal-inline-link {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* "Impressum · Datenschutz" on every view */
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.legal-links button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.legal-links button:hover { color: var(--ink); text-decoration: underline; }
+
+.legal-links-footer {
+  padding-block: 22px 28px;
+  border-top: 1px solid rgba(18,60,59,.1);
+}
+
+.onboarding-main > .legal-links { margin-top: 28px; }
+
+@media print {
+  .legal-links, .legal-links-footer { display: none; }
+}
+
 @media (max-width: 900px) {
   .legal-layout { grid-template-columns: 1fr; gap: 24px; }
   .legal-toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }

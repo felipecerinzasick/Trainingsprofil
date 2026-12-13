@@ -1,11 +1,14 @@
 import { useEffect } from "react";
 import type { AuthUser } from "../api/types";
+import { PROVIDER } from "../legal/provider";
 import { AppHeader } from "./AppHeader";
 import { Icon } from "./Icon";
 
 interface LegalPageProps {
   user?: AuthUser | null;
   onHome: () => void;
+  /** Opens the legal notice (Impressum). */
+  onImpressum: () => void;
   onDashboard?: () => void;
   onBilling?: () => void;
   onLogout?: () => void;
@@ -20,7 +23,7 @@ const SECTIONS = [
 ];
 
 /** Static page with the privacy statement, payment terms and the medical disclaimer. */
-export function LegalPage({ user, onHome, onDashboard, onBilling, onLogout }: LegalPageProps) {
+export function LegalPage({ user, onHome, onImpressum, onDashboard, onBilling, onLogout }: LegalPageProps) {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   // The page is usually opened from the bottom of the landing page; start at the top.
@@ -50,15 +53,17 @@ export function LegalPage({ user, onHome, onDashboard, onBilling, onLogout }: Le
           <div className="legal-content">
             <section className="legal-section" id="anbieter">
               <h2>Anbieter &amp; Kontakt</h2>
-              <p>Trainingslogik ist ein Web-Dienst, der aus einem persönlichen Trainingsprofil regelbasiert Trainingsblöcke erstellt. Die Anwendung befindet sich im Aufbau (MVP).</p>
-              <div className="legal-callout">
-                <Icon name="info" size={19} />
-                <p>Vollständige Anbieterangaben (Impressum), eine Support-Adresse und die verantwortliche Stelle im Sinne des Datenschutzrechts werden vor dem öffentlichen Start ergänzt. Bis dahin erreichst du uns über den Kontakt, den du zu diesem Dienst erhalten hast.</p>
-              </div>
+              <p>Trainingslogik ist ein Web-Dienst, der aus einem persönlichen Trainingsprofil regelbasiert Trainingsblöcke erstellt. Die Anwendung befindet sich im Aufbau (MVP), das Unternehmen dahinter in Gründung.</p>
+              <p>Wer den Dienst betreibt und wie du uns erreichst, steht im Impressum.{PROVIDER.email && <> Fragen zu Konto, Daten oder Zahlung beantworten wir unter <a href={`mailto:${PROVIDER.email}`}>{PROVIDER.email}</a>.</>}</p>
+              <button type="button" className="button button--soft" onClick={onImpressum}>
+                Zum Impressum <Icon name="arrow-right" size={17} />
+              </button>
             </section>
 
             <section className="legal-section" id="datenschutz">
               <h2>Datenschutzerklärung</h2>
+              <h3>Verantwortliche Stelle</h3>
+              <p>Verantwortlich für die Verarbeitung deiner Daten im Sinne der Datenschutz-Grundverordnung ist der im <button type="button" className="legal-inline-link" onClick={onImpressum}>Impressum</button> genannte Anbieter.</p>
               <h3>Welche Daten gespeichert werden</h3>
               <ul>
                 <li><strong>Kontodaten:</strong> E-Mail-Adresse, Vorname und ein Passwort-Hash (Argon2). Bei Anmeldung mit Google erhalten wir E-Mail-Adresse und Namen von Google; ein Passwort wird dann nicht gespeichert.</li>
@@ -104,7 +109,7 @@ export function LegalPage({ user, onHome, onDashboard, onBilling, onLogout }: Le
             <section className="legal-section" id="rechte">
               <h2>Deine Rechte</h2>
               <p>Du kannst jederzeit Auskunft über deine gespeicherten Daten verlangen sowie deren Berichtigung, Export oder Löschung anfragen. Trainingspläne löschst du selbst im persönlichen Bereich; Profil und Konto löschen wir auf Anfrage vollständig. Wenn du der Meinung bist, dass die Verarbeitung deiner Daten gegen geltendes Recht verstösst, kannst du dich an die zuständige Datenschutz-Aufsichtsbehörde wenden.</p>
-              <p className="legal-fineprint">Stand: November 2026. Diese Seite ist eine kompakte Fassung für die Testphase des Dienstes. Vor der öffentlichen Skalierung werden Impressum, vollständige Datenschutzerklärung, AGB, Widerrufsbelehrung und Löschprozess rechtlich finalisiert.</p>
+              <p className="legal-fineprint">Stand: Dezember 2026. Diese Seite ist eine kompakte Fassung für die Testphase des Dienstes. Vor der öffentlichen Skalierung werden vollständige Datenschutzerklärung, AGB, Widerrufsbelehrung und Löschprozess rechtlich finalisiert.</p>
             </section>
           </div>
         </div>
