@@ -30,7 +30,7 @@ export interface Provider {
 }
 
 export const PROVIDER: Provider = {
-  name: "",
+  name: "Jan Vosseler, Felipe Sick, Alessandro Winkler",
   representatives: [],
   street: "",
   postalCodeAndCity: "",
@@ -41,7 +41,7 @@ export const PROVIDER: Provider = {
   registerCourt: "",
   registerNumber: "",
   vatId: "",
-  contentResponsible: "",
+  contentResponsible: "Jan Vosseler, Felipe Sick, Alessandro Winkler",
 };
 
 const REQUIRED: Array<[keyof Provider, string]> = [
