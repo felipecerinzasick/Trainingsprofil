@@ -432,6 +432,14 @@ Konventionen im Markdown: Ein Absatz, der nur aus einem fett gesetzten Link best
 
 Die öffentliche Adresse für kanonische URLs und Sitemap stammt aus `SITE_URL` (in `render.yaml` auf `https://trainingslogik.de` gesetzt), sonst aus `RENDER_EXTERNAL_URL`.
 
+## Impressum
+
+Die Anbieterkennzeichnung nach § 5 DDG und § 18 Abs. 2 MStV liegt unter `/#impressum` (`frontend/src/components/ImpressumPage.tsx`) und ist von jeder Ansicht und vom Blog aus mit einem Klick erreichbar.
+
+Alle Angaben stehen an einer Stelle in `frontend/src/legal/provider.ts`: Name, vertretungsberechtigte Personen, ladungsfähige Anschrift, E-Mail, optional Telefon und die redaktionell verantwortliche Person. Leere Pflichtfelder weist die Seite sichtbar als „wird ergänzt“ aus.
+
+Solange `inFormation: true` gesetzt ist, zeigt die Seite den Hinweis „Unternehmen in Gründung“. Nach der Eintragung `inFormation` auf `false` setzen, `name` um die Rechtsform ergänzen und `registerCourt`, `registerNumber` sowie gegebenenfalls `vatId` ausfüllen.
+
 ## Google-Anmeldung
 
 Die Anmeldung nutzt Google Identity Services mit einem ID-Token. Dafür wird der öffentliche Client-ID-Wert in Frontend und Backend konfiguriert; der Google-Client-Schlüssel wird nicht im Code oder in Render benötigt.

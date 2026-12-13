@@ -22,6 +22,8 @@ interface LandingPageProps {
   onChoosePlus: () => void;
   /** Opens the privacy / legal page. */
   onLegal: () => void;
+  /** Opens the legal notice (Impressum). */
+  onImpressum: () => void;
   accountLabel?: string;
 }
 
@@ -62,7 +64,7 @@ function HeroVisual() {
   );
 }
 
-export function LandingPage({ user, knownAccount = false, onDashboard, onLogin, onEditProfile, onStart, hasDraft, onResume, onAccount, onChoosePlus, onLegal, accountLabel }: LandingPageProps) {
+export function LandingPage({ user, knownAccount = false, onDashboard, onLogin, onEditProfile, onStart, hasDraft, onResume, onAccount, onChoosePlus, onLegal, onImpressum, accountLabel }: LandingPageProps) {
   const scrollToHow = () => document.getElementById("so-funktionierts")?.scrollIntoView({ behavior: "smooth" });
 
   // Primary call to action depends on where the visitor is in their journey.
@@ -376,6 +378,7 @@ export function LandingPage({ user, knownAccount = false, onDashboard, onLogin, 
           <div>
             <a href="/blog/">Blog</a>
             <a href="#preise">Preise</a>
+            <button type="button" onClick={onImpressum}>Impressum</button>
             <button type="button" onClick={onLegal}>Datenschutz</button>
             <button type="button" onClick={onLegal}>Rechtliche Hinweise</button>
             <a href="#top">Nach oben</a>
